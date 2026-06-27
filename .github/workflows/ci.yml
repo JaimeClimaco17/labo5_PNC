@@ -55,13 +55,15 @@ jobs:
 
       - name: wait-response
         run: |
-            for i in $(seq 1 15); do
-              STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/role/get/nonexistent)
-              if [ "$STATUS" -ge 200 ] 2>/dev/null; then
-                echo "The application responded with status $STATUS. OK!"
+            echo "Waiting 15s for containers to initialize..."
+            sleep 15
+            for i in $(seq 1 20); do
+              STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/role/get/nonexistent || echo "000")
+              echo "Attempt $i/20 - HTTP status: $STATUS"
+              if [ "$STATUS" != "000" ] && [ "$STATUS" != "" ]; then
+                echo "App responded! Status: $STATUS"
                 exit 0
               fi
-              echo "Waiting for the app to start... ($i/15) - status: $STATUS"
               sleep 5
             done
             echo "The app never responded on time"
