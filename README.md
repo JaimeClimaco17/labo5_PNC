@@ -51,7 +51,7 @@ Tener instalado en tu sistema:
 El proyecto utiliza variables de entorno. Duplica el archivo de ejemplo y configura tus valores locales:
 
 ```bash
-cp .env.example .env
+cp .env .env
 
 DATABASE_NAME=buhos_db
 DATABASE_USERNAME=buhos_user
